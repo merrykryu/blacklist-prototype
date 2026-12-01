@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>Мои точки — прототип</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <div id="screen">
+      <div class="status" aria-hidden="true">
+        <img class="notch" src="./assets/notch.svg" alt="">
+        <img class="clock" src="./assets/time.svg" alt="">
+        <div class="signals">
+          <img src="./assets/mobilesignal.svg" alt="">
+          <img src="./assets/wifi.svg" alt="">
+          <span class="battery"><img src="./assets/rectangle.svg" alt=""><img src="./assets/combinedshape.svg" alt=""><img src="./assets/rectangle1.svg" alt=""></span>
+        </div>
+      </div>
+      <header class="heading">
+        <button id="back" class="round" type="button" aria-label="Назад" disabled><img src="./assets/chevronup.svg" alt=""></button>
+        <h1 id="title" tabindex="-1">Настройки</h1>
+        <span id="help" class="round" hidden aria-hidden="true"><img src="./assets/mdiquestionmarkcircleoutline.svg" alt=""></span>
+      </header>
+      <main>
+        <section id="settings" aria-label="Настройки приложения">
+          <div class="settings-card surface">
+            <div class="theme"><span>Тёмная тема</span><img src="./assets/toggle.svg" alt=""></div>
+            <div class="setting muted"><span class="square"><img src="./assets/navigation.svg" alt=""></span>Навигация<img class="chevron" src="./assets/chevronright.svg" alt=""></div>
+            <div class="setting muted"><span class="square"><img src="./assets/bike.svg" alt=""></span>Конструктор<img class="chevron" src="./assets/chevronright.svg" alt=""></div>
+            <button type="button" class="setting" id="open-points"><span class="square"><img src="./assets/shop.svg" alt=""></span>Мои точки<img class="chevron" src="./assets/chevronright.svg" alt=""></button>
+          </div>
+          <div class="dock surface" aria-hidden="true">
+            <span><img src="./assets/house.svg" alt=""></span><span><img src="./assets/ube.svg" alt=""></span><span><img src="./assets/sup.svg" alt=""></span><span class="selected"><img src="./assets/account.svg" alt=""></span>
+          </div>
+        </section>
+        <section id="points" aria-label="Мои точки" hidden>
+          <div class="segment surface" aria-label="Вид точек"><span>Карта</span><span class="selected">Список</span></div>
+          <label class="search"><img src="./assets/search.svg" alt=""><input id="query" type="search" aria-label="Поиск по адресу" placeholder="Поиск по адресу" autocomplete="off"></label>
+          <div class="filters" aria-label="Фильтр точек">
+            <button type="button" data-filter="all" aria-pressed="true">Все точки</button>
+            <button type="button" data-filter="blocked" aria-pressed="false">Черный список<span id="count" class="count">2</span></button>
+            <button type="button" data-filter="pending" aria-pressed="false">Ждут оценки</button>
+          </div>
+          <div id="address-scroll" class="address-scroll" role="region" aria-label="Список адресов" tabindex="0">
+            <ul id="addresses" aria-label="Адреса"></ul>
+            <p id="empty" class="empty" hidden></p>
+          </div>
+          <div id="clear-bar" class="clear-bar surface" hidden>
+            <button type="button" id="clear" class="outline">Очистить черный список</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-atomic="true"></div>
+    <dialog id="confirmation" aria-labelledby="sheet-title" aria-describedby="sheet-description">
+      <div class="grip" aria-hidden="true"></div>
+      <div class="sheet-heading">
+        <h2 id="sheet-title">Ты уверен, что хочешь удалить все адреса из чёрного списка?</h2>
+        <button id="close" type="button" aria-label="Закрыть"><img src="./assets/x.svg" alt=""></button>
+      </div>
+      <p id="sheet-description">Все адреса из чёрного списка будут удалены. Ты снова будешь получать заказы из магазинов, которые ранее были отмечены нежелательными.</p>
+      <button id="confirm" type="button" class="selected">Да, удалить</button>
+      <button id="cancel" type="button" class="outline" autofocus>Отмена</button>
+      <div class="home-indicator" aria-hidden="true"></div>
+    </dialog>
+  </div>
+</body>
+</html>
